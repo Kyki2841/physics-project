@@ -81,39 +81,40 @@
     .task.active {
       display: block;
     }
-    .wires {
+    .particles {
       display: flex;
       justify-content: space-around;
-      margin-top: 20px;
       flex-wrap: wrap;
-      position: relative;
+      gap: 10px;
+      margin: 20px 0;
     }
-    .wire {
-      width: 80px;
-      height: 80px;
+    .particle {
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       display: flex;
       justify-content: center;
       align-items: center;
-      cursor: grab;
+      cursor: pointer;
+      color: white;
       font-weight: bold;
-      color: #fff;
+      transition: transform 0.3s;
     }
-    .wire.dragging {
-      opacity: 0.5;
+    .particle:hover {
+      transform: scale(1.1);
     }
-    svg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      width: 100%;
-      height: 100%;
+    .container {
+      border: 2px dashed #fff;
+      padding: 10px;
+      min-height: 100px;
+      margin: 10px 0;
+      border-radius: 10px;
     }
-    .earth {
-      width: 150px;
-      margin: 20px auto;
-      transition: filter 2s;
+    .container-hot {
+      border-color: #ff4444;
+    }
+    .container-cold {
+      border-color: #4444ff;
     }
     .button {
       background: #00d4ff;
@@ -152,6 +153,27 @@
     @keyframes flyUp {
       from { transform: translateY(0); opacity: 1; }
       to { transform: translateY(-400px); opacity: 0; }
+    }
+    .earth {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 20px auto;
+      transition: filter 2s;
+      display: block;
+    }
+    .formula-select {
+      padding: 8px;
+      margin: 5px;
+      font-size: 1.2em;
+      border-radius: 5px;
+      background: #1e2e47;
+      color: white;
+      border: 1px solid #00d4ff;
+    }
+    .formula-select option {
+      background: #1e2e47;
     }
   </style>
 </head>
@@ -192,20 +214,23 @@
     <h2>Завдання</h2>
 
     <div class="task active" id="task1">
-      <h3>1. З’єднай проводи</h3>
-      <p>Перетягни провід А до його пари, щоб з’єднати систему.</p>
-      <div class="wires" id="wires">
-        <svg id="connections"></svg>
-        <div class="wire" draggable="true" id="A" style="background:red;">A</div>
-        <div class="wire" id="A2" style="background:red;">A</div>
-        <div class="wire" draggable="true" id="B" style="background:blue;">B</div>
-        <div class="wire" id="B2" style="background:blue;">B</div>
-        <div class="wire" draggable="true" id="C" style="background:green;">C</div>
-        <div class="wire" id="C2" style="background:green;">C</div>
-        <div class="wire" draggable="true" id="D" style="background:yellow;color:#000;">D</div>
-        <div class="wire" id="D2" style="background:yellow;color:#000;">D</div>
+      <h3>1. Розсортуй частинки</h3>
+      <p>Натисни на частинку, щоб перемістити її в потрібну секцію</p>
+      <div class="container container-hot" id="hot-container">
+        Гарячі частинки
       </div>
-      <p id="wireResult"></p>
+      <div class="particles" id="particles">
+        <div class="particle" data-temp="hot" style="background: #ff4444">+30°C</div>
+        <div class="particle" data-temp="cold" style="background: #4444ff">-5°C</div>
+        <div class="particle" data-temp="hot" style="background: #ff4444">+45°C</div>
+        <div class="particle" data-temp="cold" style="background: #4444ff">-10°C</div>
+        <div class="particle" data-temp="hot" style="background: #ff4444">+50°C</div>
+        <div class="particle" data-temp="cold" style="background: #4444ff">-15°C</div>
+      </div>
+      <div class="container container-cold" id="cold-container">
+        Холодні частинки
+      </div>
+      <p id="particleResult"></p>
     </div>
 
     <div class="task" id="task2">
@@ -218,73 +243,65 @@
 
     <div class="task" id="task3">
       <h3>3. Збери рівняння</h3>
-      <p>Правильний порядок: E = mc²</p>
+      <p>Вибери правильний порядок формули E = mc²</p>
       <div class="formula" id="formula">
-        <div class="piece" draggable="true">=</div>
-        <div class="piece" draggable="true">c²</div>
-        <div class="piece" draggable="true">m</div>
-        <div class="piece" draggable="true">E</div>
+        <select class="formula-select">
+          <option value="">Вибери символ...</option>
+          <option value="E">E</option>
+          <option value="=">=</option>
+          <option value="m">m</option>
+          <option value="c²">c²</option>
+        </select>
+        <select class="formula-select">
+          <option value="">Вибери символ...</option>
+          <option value="E">E</option>
+          <option value="=">=</option>
+          <option value="m">m</option>
+          <option value="c²">c²</option>
+        </select>
+        <select class="formula-select">
+          <option value="">Вибери символ...</option>
+          <option value="E">E</option>
+          <option value="=">=</option>
+          <option value="m">m</option>
+          <option value="c²">c²</option>
+        </select>
+        <select class="formula-select">
+          <option value="">Вибери символ...</option>
+          <option value="E">E</option>
+          <option value="=">=</option>
+          <option value="m">m</option>
+          <option value="c²">c²</option>
+        </select>
       </div>
       <p id="formulaResult"></p>
+      <button class="button" onclick="checkFormula()">Перевірити</button>
     </div>
   </section>
 
   <script>
-    // === Завдання 1: проводи ===
-    const pairs = { A: "A2", B: "B2", C: "C2", D: "D2" };
-    const connections = document.getElementById("connections");
-    const wireResult = document.getElementById("wireResult");
-    let connected = {};
+    // === Завдання 1: частинки ===
+    const particles = document.querySelectorAll('.particle');
+    const hotContainer = document.getElementById('hot-container');
+    const coldContainer = document.getElementById('cold-container');
+    const particleResult = document.getElementById('particleResult');
+    let sortedParticles = { hot: 0, cold: 0 };
 
-    document.querySelectorAll(".wire[draggable='true']").forEach(w => {
-      w.addEventListener("dragstart", e => {
-        e.dataTransfer.setData("wire", w.id);
-      });
-    });
-
-    document.querySelectorAll(".wire:not([draggable])").forEach(w => {
-      w.addEventListener("dragover", e => e.preventDefault());
-      w.addEventListener("drop", e => {
-        const from = e.dataTransfer.getData("wire");
-        const to = w.id;
-        if (pairs[from] === to) {
-          drawLine(document.getElementById(from), w);
-          connected[from] = true;
-          checkAllConnected();
+    particles.forEach(particle => {
+      particle.addEventListener('click', () => {
+        const temp = particle.dataset.temp;
+        const targetContainer = temp === 'hot' ? hotContainer : coldContainer;
+        
+        targetContainer.appendChild(particle);
+        sortedParticles[temp]++;
+        
+        if (sortedParticles.hot === 3 && sortedParticles.cold === 3) {
+          particleResult.textContent = 'Відмінно! Всі частинки розсортовані!';
+          particleResult.style.color = '#00ff99';
+          document.getElementById('task2').classList.add('active');
         }
       });
     });
-
-    function drawLine(fromEl, toEl) {
-      const svg = connections;
-      const rect1 = fromEl.getBoundingClientRect();
-      const rect2 = toEl.getBoundingClientRect();
-      const parentRect = svg.parentElement.getBoundingClientRect();
-
-      const x1 = rect1.left + rect1.width/2 - parentRect.left;
-      const y1 = rect1.top + rect1.height/2 - parentRect.top;
-      const x2 = rect2.left + rect2.width/2 - parentRect.left;
-      const y2 = rect2.top + rect2.height/2 - parentRect.top;
-
-      const color = fromEl.style.background;
-
-      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-      line.setAttribute("x1", x1);
-      line.setAttribute("y1", y1);
-      line.setAttribute("x2", x2);
-      line.setAttribute("y2", y2);
-      line.setAttribute("stroke", color);
-      line.setAttribute("stroke-width", "4");
-      svg.appendChild(line);
-    }
-
-    function checkAllConnected() {
-      if (Object.keys(pairs).every(k => connected[k])) {
-        wireResult.textContent = "Всі проводи з’єднані!";
-        wireResult.style.color = "#00ff99";
-        document.getElementById("task2").classList.add("active");
-      }
-    }
 
     // === Завдання 2: запуск ===
     function launch() {
@@ -299,31 +316,17 @@
     }
 
     // === Завдання 3: формула ===
-    const pieces = document.querySelectorAll(".piece");
-    const formula = document.getElementById("formula");
-    const formulaResult = document.getElementById("formulaResult");
-    let dragged = null;
-
-    pieces.forEach(p => {
-      p.addEventListener("dragstart", () => { dragged = p; });
-      p.addEventListener("dragend", () => { dragged = null; });
-    });
-
-    formula.addEventListener("dragover", e => e.preventDefault());
-    formula.addEventListener("drop", e => {
-      if (dragged && e.target.classList.contains("piece")) {
-        formula.insertBefore(dragged, e.target);
-        checkFormula();
-      }
-    });
+    const formulaSelects = document.querySelectorAll('.formula-select');
+    const formulaResult = document.getElementById('formulaResult');
 
     function checkFormula() {
-      const order = Array.from(formula.children).map(c => c.textContent).join("");
-      if (order === "E=mc²") {
-        formulaResult.textContent = "Правильно! Формула складена.";
-        formulaResult.style.color = "#00ff99";
+      const selectedValues = Array.from(formulaSelects).map(select => select.value).join('');
+      if (selectedValues === 'E=mc²') {
+        formulaResult.textContent = 'Правильно! Формула складена вірно.';
+        formulaResult.style.color = '#00ff99';
       } else {
-        formulaResult.textContent = "";
+        formulaResult.textContent = 'Спробуйте ще раз.';
+        formulaResult.style.color = '#ff4444';
       }
     }
   </script>
